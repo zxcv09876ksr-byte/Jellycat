@@ -57,10 +57,58 @@ figcaption{font-size:12px;color:var(--dp);text-align:center;padding:6px 2px 7px;
 .lb{display:none;position:fixed;inset:0;background:#3a2c35ee;z-index:40;align-items:center;justify-content:center;padding:14px}.lb.show{display:flex}.lb img{max-width:100%;max-height:88vh;border-radius:20px;border:4px solid #fff}
 .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;color:#fff;font-size:32px;background:none;border:0}
 :is(a,button,input):focus-visible{outline:3px solid #ee9ab4;outline-offset:2px}
+#lock{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#fcf3e6,#fbe9ee);transition:opacity .3s ease}
+.lock-card{width:min(100%,360px);padding:30px 24px;border-radius:30px;background:#fffdf8;border:4px solid #fff;box-shadow:0 8px 0 #efd9dc,0 18px 34px #c9a8b433;text-align:center}
+.lock-moon{font-size:42px;animation:bob 3.2s ease-in-out infinite}
+.lock-card h2{margin:8px 0 4px;font-size:26px;letter-spacing:3px;color:var(--dp)}
+.lock-card p{margin:6px 0 18px;font-size:13px;color:var(--sub)}
+.lock-card input{width:100%;padding:13px 16px;border-radius:18px;border:3px solid #f4dfe3;background:var(--soft);color:var(--ink);font-size:15px;text-align:center;outline:none;font-family:inherit}
+.lock-card input:focus{border-color:#f3b9c8}
+.lock-card button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:18px;background:#f3b9c8;color:#fff;font-size:15px;font-weight:800;letter-spacing:2px;box-shadow:0 4px 0 #e59ab3;cursor:pointer;font-family:inherit}
+#lockErr{min-height:18px;margin:10px 0 0;font-size:12.5px;color:#d06a86}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-moon">🌙</div>
+    <h2>渊理之外</h2>
+    <p>请输入访问密码</p>
+    <input id="lockPwd" type="password" placeholder="密码" autocomplete="off">
+    <button id="lockBtn" type="button">进入花海</button>
+    <p id="lockErr"></p>
+  </div>
+</div>
+<script>
+(function(){
+  const SITE_PWD = "yuanli2026";
+  const lock = document.getElementById("lock");
+  if(sessionStorage.getItem("yl_ok") === "1"){
+    lock.remove();
+    return;
+  }
+  const input = document.getElementById("lockPwd");
+  const err = document.getElementById("lockErr");
+  function openSite(){
+    if(input.value === SITE_PWD){
+      sessionStorage.setItem("yl_ok","1");
+      lock.style.opacity = "0";
+      setTimeout(function(){ lock.remove(); }, 300);
+    }else{
+      err.textContent = "密码不对哦，再试试";
+      lock.classList.remove("shake");
+      void lock.offsetWidth;
+      lock.classList.add("shake");
+      input.select();
+    }
+  }
+  document.getElementById("lockBtn").addEventListener("click", openSite);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter") openSite(); });
+  input.focus();
+})();
+</script>
 <div id="moon"></div>
 <canvas id="pt" aria-hidden="true"></canvas>
 <main class="shell">
@@ -69,7 +117,7 @@ figcaption{font-size:12px;color:var(--dp);text-align:center;padding:6px 2px 7px;
 <section class="credit-card credit-top">
   <p class="ct">📜 制作与署名</p>
   <p>原作设定：<b>待填写</b></p>
-  <p>音乐提供：<b>待填写</b></p>
+  <p>音乐提供：<b>Met Soft / 狗蛋૮・ᴥ - ა就是我</b></p>
   <p>插画 / 二创投稿：<b>待填写</b></p>
   <p class="tip">二创请标注“非官方二创”与原作名称，禁止商用、禁止篡改核心人物设定。</p>
 </section>
@@ -80,7 +128,7 @@ figcaption{font-size:12px;color:var(--dp);text-align:center;padding:6px 2px 7px;
 </section>
 <section class="page" id="p-gallery"><section class="panel"><div class="hd"><b>🎨 画廊坊</b><small>点一点放大</small></div><div class="water" id="water"></div></section></section>
 <section class="page" id="p-music"><section class="panel"><div class="hd"><b>🎶 音乐</b></div><div class="mb"><div class="disc" id="disc"></div><h3 id="mt"></h3><p id="mp">点一下小粉球播放</p><button class="pl" id="mpl" type="button" aria-label="播放或暂停">▶</button><div class="tr" id="tr"></div>
-<div class="music-credit" id="musicCredit" style="margin-top:14px;padding:10px 12px;border-radius:18px;background:var(--soft);font-size:12px;line-height:1.8;color:var(--sub);text-align:center">音乐署名：<b style="color:var(--dp)">待填写</b></div>
+<div class="music-credit" id="musicCredit" style="margin-top:14px;padding:10px 12px;border-radius:18px;background:var(--soft);font-size:12px;line-height:1.8;color:var(--sub);text-align:center">音乐署名：<b style="color:var(--dp)">Met Soft / 狗蛋૮・ᴥ - ა就是我</b></div>
 </div></section></section>
 </main>
 <nav class="tabbar"><div><a href="#home" data-p="home"><span>🏠</span>首页</a><a href="#gallery" data-p="gallery"><span>🌸</span>画廊坊</a><a href="#music" data-p="music"><span>🎶</span>音乐</a></div></nav>
@@ -133,17 +181,17 @@ function dots(){var k=Math.round(rl.scrollLeft/(rl.scrollWidth/RU.length));dt.qu
 /* 已绑定仓库里的三个文件，文件名必须完全一致 */
 var TK=[
 {n:"第一首",a:"Met Soft",src:"./music1.mp3",root:523.25,sc:[0,2,4,7,9],tp:.55},
-{n:"第二首",src:"./music2.mp3",root:587.33,sc:[0,2,4,7,9],tp:.72},
-{n:"第三首",src:"./music3.mp3",root:466.16,sc:[0,3,5,7,10],tp:.92}
+{n:"第二首",a:"狗蛋૮・ᴥ - ა就是我",src:"./music2.mp3",root:587.33,sc:[0,2,4,7,9],tp:.72},
+{n:"第三首",a:"狗蛋૮・ᴥ - ა就是我",src:"./music3.mp3",root:466.16,sc:[0,3,5,7,10],tp:.92}
 ];
 var audio=new Audio();audio.loop=true;
 var ac,mg,ti=0,timer,et,mplay=false,el=0,idx=2,mr=rng(5);
 var FACE=[{c:"#fff8f0",e:"bun",f:1,k:"joy"},{c:"#e6dcf5",e:"cat",m:1,hair:"#b9a7d8"},{c:"#fff8f0",e:"bun",m:1,k:"sleep"}];
-document.getElementById("tr").innerHTML=TK.map(function(k,i){return'<button type="button" data-i="'+i+'"><span>'+["☁️","🍬","🌙"][i]+'</span>'+k.n+'<i>♪ MP3</i></button>'}).join("");
+document.getElementById("tr").innerHTML=TK.map(function(k,i){return'<button type="button" data-i="'+i+'"><span>'+["☁️","🍬","🌙"][i]+'</span>'+k.n+'<i>♪ '+k.a+'</i></button>'}).join("");
 function note(f,t0,d,v){var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*3.01;var g2=ac.createGain();g2.gain.value=.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.01);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mg);o.start(t0);o2.start(t0);o.stop(t0+d+.1);o2.stop(t0+d+.1)}
 function step(){var k=TK[ti],n=k.sc.length,d=(mr()>.5?1:-1)*(mr()>.7?2:1);idx=Math.max(0,Math.min(n*2-1,idx+d));var oct=Math.floor(idx/n),f=k.root*Math.pow(2,(k.sc[idx%n]+oct*12-12)/12),t0=ac.currentTime+.02;note(f,t0,1.8,.11);if(mr()>.7)note(f/2,t0,2.4,.08);if(mr()>.78)note(f*1.5,t0+k.tp*.5,1.4,.05)}
 function view(){var k=TK[ti];document.getElementById("mt").textContent=k.n;document.getElementById("disc").innerHTML=svgM(FACE[ti]);document.querySelectorAll("#tr button").forEach(function(b){b.classList.toggle("on",+b.dataset.i===ti&&mplay)})}
-function showPlaying(){mplay=true;document.getElementById("mpl").textContent="❚❚";document.getElementById("disc").classList.add("spin");document.getElementById("mp").textContent="正在播放 ♪ "+TK[ti].n;view()}
+function showPlaying(){mplay=true;document.getElementById("mpl").textContent="❚❚";document.getElementById("disc").classList.add("spin");document.getElementById("mp").textContent="正在播放 ♪ "+TK[ti].n+" · "+TK[ti].a;view()}
 function mstart(){
  clearInterval(timer);clearInterval(et);audio.pause();
  if(TK[ti].src){
