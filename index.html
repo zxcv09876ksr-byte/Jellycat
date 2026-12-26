@@ -132,7 +132,7 @@ var rl=document.getElementById("rules"),dt=document.getElementById("dots");dt.in
 function dots(){var k=Math.round(rl.scrollLeft/(rl.scrollWidth/RU.length));dt.querySelectorAll("i").forEach(function(d,j){d.classList.toggle("on",j===Math.min(k,RU.length-1))})}rl.addEventListener("scroll",dots);dots();
 /* 已绑定仓库里的三个文件，文件名必须完全一致 */
 var TK=[
-{n:"第一首",src:"./music1.mp3",root:523.25,sc:[0,2,4,7,9],tp:.55},
+{n:"第一首",a:"Met Soft",src:"./music1.mp3",root:523.25,sc:[0,2,4,7,9],tp:.55},
 {n:"第二首",src:"./music2.mp3",root:587.33,sc:[0,2,4,7,9],tp:.72},
 {n:"第三首",src:"./music3.mp3",root:466.16,sc:[0,3,5,7,10],tp:.92}
 ];
