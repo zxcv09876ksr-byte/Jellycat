@@ -26,9 +26,11 @@ body{margin:0;color:var(--ink);font-family:"Yuanti SC","YouYuan","Hiragino Maru 
 .note{margin:0;font-size:14px;line-height:2;color:var(--ink)}.note em{font-style:normal;background:linear-gradient(transparent 62%,#fbd9e2 62%);padding:0 2px}
 .rules{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
 .rule{flex:0 0 74%;scroll-snap-align:center;border-radius:26px;padding:14px 14px 18px;text-align:center;border:3px solid #fff;box-shadow:0 5px 0 #ecd5da;position:relative}
-.rule svg{width:120px;height:120px;display:block;margin:0 auto 4px}.rule h3{margin:0 0 6px;font-size:16px;letter-spacing:2px}.rule p{margin:0;font-size:12.5px;line-height:1.8;color:#7a6670}
-.rule .tag{position:absolute;top:10px;left:10px;font-size:20px}
+.rule img{width:100%;display:block;border-radius:16px;cursor:zoom-in;background:#fff}
+.rule h3{margin:10px 0 4px;font-size:16px;letter-spacing:2px}.rule p{margin:0;font-size:12.5px;line-height:1.8;color:#7a6670}
+.rule .tag{position:absolute;top:10px;left:10px;font-size:20px;z-index:2}
 .dots{display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#f3d3dc}.dots i.on{background:#ec9fb7;width:18px;border-radius:6px}
+.rules-btn{display:block;width:fit-content;margin:14px auto 0;padding:10px 22px;border:none;border-radius:999px;background:#f3b9c8;color:#fff;font-family:inherit;font-size:13px;font-weight:800;box-shadow:0 3px 0 #e59ab3;cursor:pointer}
 .quote{text-align:center;font-size:14px;letter-spacing:1px;color:var(--dp);padding:8px 6px 4px;line-height:2.1;font-weight:700}
 .water{column-count:2;column-gap:12px}.water figure{break-inside:avoid;margin:0 0 14px;background:#fff;padding:7px 7px 2px;border-radius:20px;position:relative;box-shadow:0 5px 0 #efd9dc,0 10px 16px #c9a8b422;transform:rotate(-1.4deg);transition:transform .25s}
 .water figure:nth-child(even){transform:rotate(1.4deg)}.water figure:active{transform:rotate(0) scale(1.03)}
@@ -123,7 +125,7 @@ figcaption{font-size:12px;color:var(--dp);text-align:center;padding:6px 2px 7px;
 </section>
 <div class="hero"><img id="heroImg" alt="月亮下两只年糕团子在花海里"><span class="stk s1">🌸</span><span class="stk s2">✨</span><span class="stk s3">🤍</span></div>
 <section class="panel"><div class="hd"><b>📌 二创规矩</b></div><p class="note">可以做<em>同人绘画、短片、二创插图</em>；<em>禁止商用</em>，不可以改动核心人物设定。画廊坊会陆续收录大家的二创投稿。</p></section>
-<section class="panel"><div class="hd"><b>🖼 二创规矩照片</b><small>左右滑动 →</small></div><div class="rules" id="rules"></div><div class="dots" id="dots"></div></section>
+<section class="panel"><div class="hd"><b>🖼 二创规矩照片</b><small>左右滑动 →</small></div><div class="rules" id="rules"></div><div class="dots" id="dots"></div><button class="rules-btn" id="rulesMore" type="button">查看完整规矩 ✨</button></section>
 <div class="quote">愿你在花海里迷路，也能找到回家的小路 💐</div>
 </section>
 <section class="page" id="p-gallery"><section class="panel"><div class="hd"><b>🎨 画廊坊</b><small>点一点放大</small></div><div class="water" id="water"></div></section></section>
@@ -174,10 +176,17 @@ function svgM(o){return'<svg viewBox="-110 -130 220 220" xmlns="http://www.w3.or
 var G=[[1,600,800,"duo","月光下的小团子"],[2,600,600,"flowers","花瓣铺成的小路"],[3,600,880,"solo","提着小灯笼"],[4,600,720,"sleep","一起睡着啦"],[5,600,640,"peek","偷偷探出头"],[6,600,800,"duo","抱抱！"],[7,600,700,"flowers","软绵绵的云"],[8,600,900,"solo","数星星"],[9,600,640,"duo","分一半月亮糖"],[10,600,820,"sleep","晚安，花海"],[11,600,680,"peek","你找到我啦"],[12,600,760,"solo","风吹过的小路"]];
 document.getElementById("heroImg").src=scene(21,800,560,"duo");
 document.getElementById("water").innerHTML=G.map(function(g){return'<figure><img class="shot" loading="lazy" src="'+scene(g[0],g[1],g[2],g[3])+'" alt="'+g[4]+'"><figcaption>'+g[4]+'</figcaption></figure>'}).join("");
-var RU=[["✅","欢迎二创","同人绘画、短片、二创插图，都可以哦～","#ffeef2",{c:"#fff8f0",e:"bun",f:1,k:"joy"}],["🚫","禁止商用","只用来开心分享，不可以拿去赚钱。","#eee8fa",{c:"#e6dcf5",e:"cat",hair:"#b9a7d8",m:1}],["🔒","设定不改","核心人物设定要好好守护，不可以改动。","#fff4dc",{c:"#fff8f0",e:"bun",m:1}]];
-document.getElementById("rules").innerHTML=RU.map(function(u){return'<div class="rule" style="background:'+u[3]+'"><span class="tag">'+u[0]+'</span>'+svgM(u[4])+'<h3 style="color:#c0708a">'+u[1]+'</h3><p>'+u[2]+'</p></div>'}).join("");
+var RU=[
+{img:"rules1.jpg",title:"可投稿与创作边界",desc:"AI 辅助请标注，不严重 OOC"},
+{img:"rules2.jpg",title:"红线 · 投稿 · 奖励",desc:"每周日 24:00 截止登记"}
+];
+document.getElementById("rules").innerHTML=RU.map(function(u){return'<div class="rule"><span class="tag">📖</span><img class="rules-shot" src="'+u.img+'" alt="'+u.title+'"><h3 style="color:#c0708a">'+u.title+'</h3><p>'+u.desc+'</p></div>'}).join("");
 var rl=document.getElementById("rules"),dt=document.getElementById("dots");dt.innerHTML=RU.map(function(){return"<i></i>"}).join("");
 function dots(){var k=Math.round(rl.scrollLeft/(rl.scrollWidth/RU.length));dt.querySelectorAll("i").forEach(function(d,j){d.classList.toggle("on",j===Math.min(k,RU.length-1))})}rl.addEventListener("scroll",dots);dots();
+document.getElementById("rulesMore").addEventListener("click",function(){
+  var imgs=document.querySelectorAll(".rules-shot");
+  if(imgs[0]){imgs[0].click();}
+});
 /* 已绑定仓库里的三个文件，文件名必须完全一致 */
 var TK=[
 {n:"第一首",a:"Met Soft",src:"./music1.mp3",root:523.25,sc:[0,2,4,7,9],tp:.55},
@@ -217,7 +226,7 @@ P.forEach(function(p){if(!rm){p.y+=p.v*dt;p.x+=Math.sin(n/1700+p.sw)*9*dt;if(p.y
 x.globalAlpha=1;if(on&&!rm)requestAnimationFrame(f)}
 document.addEventListener("visibilitychange",function(){on=!document.hidden;if(on&&!rm){t0=performance.now();requestAnimationFrame(f)}});requestAnimationFrame(f)})();
 var lb=document.getElementById("lb"),li=document.getElementById("li");
-document.addEventListener("click",function(e){var im=e.target.closest&&e.target.closest("img.shot");if(im){li.src=im.src;lb.classList.add("show")}});
+document.addEventListener("click",function(e){var im=e.target.closest&&e.target.closest("img.shot,img.rules-shot");if(im){li.src=im.src;lb.classList.add("show")}});
 function shut(){lb.classList.remove("show")}lb.addEventListener("click",shut);document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()});
 var PG=["home","gallery","music"],pgs=document.querySelectorAll(".page"),tb=document.querySelectorAll(".tabbar a");
 function route(){var h=(location.hash||"#home").slice(1);if(PG.indexOf(h)<0)h="home";pgs.forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});tb.forEach(function(a){a.classList.toggle("on",a.dataset.p===h)});window.scrollTo(0,0)}
