@@ -17,7 +17,7 @@ body{
     radial-gradient(circle at 85% 8%, #fff6d8 0 60px, transparent 61px),
     radial-gradient(circle at 12% 20%, #ffe9f2 0 40px, transparent 41px),
     linear-gradient(180deg,#fff3f8,#fdeef6 40%,#f6efff);
-  min-height:100vh;padding-bottom:92px;
+  min-height:100vh;padding-bottom:108px;
   overflow-x:hidden;
 }
 .wrap{max-width:720px;margin:0 auto;padding:18px 16px 0;position:relative;z-index:1}
@@ -94,17 +94,32 @@ h1{
 .music-item .t{font-size:14px;font-weight:600}
 .music-item .s{font-size:12px;color:#a994b0;margin-top:3px}
 audio{width:100%;height:36px;margin-top:6px}
+
+/* 软乎乎可爱导航 */
 .tabbar{
-  position:fixed;left:14px;right:14px;bottom:14px;max-width:692px;margin:0 auto;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:999px;
-  display:flex;padding:8px;box-shadow:0 8px 24px rgba(214,166,193,.28);z-index:20;
+  position:fixed;left:16px;right:16px;bottom:16px;max-width:688px;margin:0 auto;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border:2px solid #ffe1ee;border-radius:999px;
+  display:flex;padding:8px;
+  box-shadow:0 10px 28px rgba(255,170,205,.35), inset 0 2px 0 #fff;
+  z-index:20;
 }
 .tab{
   flex:1;border:none;background:transparent;border-radius:999px;
-  padding:9px 4px;font-size:13px;color:#a08ba7;
+  padding:8px 4px 7px;font-size:12px;color:#b49ab8;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:all .25s ease;
 }
-.tab.on{background:#ffd6e7;color:#9c5f7c;font-weight:700}
+.tab-ico{font-size:20px;line-height:1;transition:transform .25s ease}
+.tab-txt{font-weight:600;letter-spacing:.5px}
+.tab.on{
+  background:linear-gradient(180deg,#ffd9e9,#ffc2dc);
+  color:#9c5f7c;font-weight:800;
+  box-shadow:0 4px 10px rgba(255,158,196,.45);
+}
+.tab.on .tab-ico{transform:translateY(-2px) scale(1.12) rotate(-6deg)}
+.tab:active .tab-ico{transform:scale(.9)}
+
 .mask{
   position:fixed;inset:0;background:rgba(255,235,244,.96);z-index:99;
   display:flex;align-items:center;justify-content:center;padding:24px;
@@ -131,7 +146,7 @@ audio{width:100%;height:36px;margin-top:6px}
 .f2{top:22%;right:7%;animation-delay:1.2s}
 .f3{top:48%;left:4%;animation-delay:2.1s}
 .f4{top:63%;right:5%;animation-delay:.7s}
-.f5{bottom:18%;left:10%;animation-delay:1.7s}
+.f5{bottom:20%;left:10%;animation-delay:1.7s}
 @keyframes floaty{
   0%,100%{transform:translateY(0) rotate(-6deg)}
   50%{transform:translateY(-10px) rotate(6deg)}
@@ -221,9 +236,18 @@ audio{width:100%;height:36px;margin-top:6px}
 </div>
 
 <nav class="tabbar">
-  <button class="tab on" data-p="home" onclick="go('home')">首页</button>
-  <button class="tab" data-p="gallery" onclick="go('gallery')">画廊坊</button>
-  <button class="tab" data-p="music" onclick="go('music')">音乐</button>
+  <button class="tab on" data-p="home" onclick="go('home')">
+    <span class="tab-ico">🏠</span>
+    <span class="tab-txt">首页</span>
+  </button>
+  <button class="tab" data-p="gallery" onclick="go('gallery')">
+    <span class="tab-ico">🌸</span>
+    <span class="tab-txt">画廊坊</span>
+  </button>
+  <button class="tab" data-p="music" onclick="go('music')">
+    <span class="tab-ico">🎵</span>
+    <span class="tab-txt">音乐</span>
+  </button>
 </nav>
 
 <script>
@@ -263,7 +287,7 @@ for(let i=0;i<8;i++){
 
 function playTrack(i){
   const audios=document.querySelectorAll('audio');
-  audios.forEach((a,j)=>{if(j===i){a.play();}else{a.pause();}});
+  audios.forEach((a,j)=>{if(j===i){if(j===i){a.play();}else{a.pause();}}});
 }
 </script>
 </body>
