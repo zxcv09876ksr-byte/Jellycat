@@ -7,57 +7,61 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --pink:#ffd6e7;--pink2:#ffb9d4;--blue:#dcecff;--lav:#eee6ff;
-  --ink:#6b5870;--soft:#fff8fb;--line:#f3d9e8;
+  --blue:#e6f1ff;
+  --lav:#f0e9ff;
+  --soft:#fbfaff;
+  --line:#e4dcf5;
+  --ink:#6b6480;
 }
 body{
   font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 85% 8%, #fff6d8 0 60px, transparent 61px),
-    radial-gradient(circle at 12% 20%, #ffe9f2 0 40px, transparent 41px),
-    linear-gradient(180deg,#fff3f8,#fdeef6 40%,#f6efff);
-  min-height:100vh;padding-bottom:108px;
+    radial-gradient(circle at 85% 8%, #eef4ff 0 60px, transparent 61px),
+    radial-gradient(circle at 12% 20%, #f3edff 0 40px, transparent 41px),
+    linear-gradient(180deg,#f7f3ff,#f0f5ff 45%,#f8f2ff);
+  min-height:100vh;
+  padding-bottom:120px;
   overflow-x:hidden;
 }
 .wrap{max-width:720px;margin:0 auto;padding:18px 16px 0;position:relative;z-index:1}
-.topbar{text-align:center;padding:10px 0 4px;font-size:15px;color:#8a7690}
+.topbar{text-align:center;padding:10px 0 4px;font-size:15px;color:#8a84a0}
 h1{
   text-align:center;font-size:clamp(34px,9vw,52px);
-  color:#ff9ec4;letter-spacing:3px;margin:14px 0 10px;
-  text-shadow:0 3px 0 #fff,0 5px 14px rgba(255,158,196,.35);
+  color:#b39ddb;letter-spacing:3px;margin:14px 0 10px;
+  text-shadow:0 3px 0 #fff,0 5px 14px rgba(179,157,219,.35);
 }
-.title-deco{font-size:.55em;vertical-align:middle;color:#ffb9d4;letter-spacing:0}
+.title-deco{font-size:.55em;vertical-align:middle;color:#a8c8f0;letter-spacing:0}
 .subtitle{
   text-align:center;display:inline-block;width:100%;
-  font-size:13px;color:#9a86a0;margin-bottom:16px;
+  font-size:13px;color:#9a94b0;margin-bottom:16px;
 }
 .subtitle span{
-  background:rgba(255,255,255,.7);border:1px solid var(--line);
+  background:rgba(255,255,255,.75);border:1px solid var(--line);
   padding:7px 14px;border-radius:999px;display:inline-block;
 }
 .panel{
   position:relative;
-  background:rgba(255,255,255,.86);border:1px solid var(--line);
+  background:rgba(255,255,255,.88);border:1px solid var(--line);
   border-radius:26px;padding:18px 18px 14px;margin:14px 0;
-  box-shadow:0 10px 26px rgba(233,178,205,.18);
+  box-shadow:0 10px 26px rgba(190,175,225,.2);
 }
 .panel::before{
-  content:"🎀";position:absolute;top:-10px;left:18px;font-size:16px;
-  background:#fff; padding:2px 6px;border-radius:999px;
+  content:"❄️";position:absolute;top:-10px;left:18px;font-size:16px;
+  background:#fff;padding:2px 6px;border-radius:999px;
 }
-.hd{text-align:center;font-weight:700;font-size:17px;margin-bottom:12px;color:#b07a96}
+.hd{text-align:center;font-weight:700;font-size:17px;margin-bottom:12px;color:#8e7bb0}
 .row{text-align:center;font-size:14px;line-height:2;margin:4px 0}
-.row b{color:#7c6684;font-weight:600}
+.row b{color:#7c7490;font-weight:600}
 .note{
   margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
-  text-align:center;font-size:12.5px;color:#a08ba7;line-height:1.7;
+  text-align:center;font-size:12.5px;color:#a09ab0;line-height:1.7;
 }
 .sec-title{
   display:flex;align-items:center;justify-content:space-between;
-  font-weight:700;font-size:16px;color:#b07a96;margin-bottom:10px;
+  font-weight:700;font-size:16px;color:#8e7bb0;margin-bottom:10px;
 }
-.sec-title small{font-weight:400;font-size:12px;color:#a994b0}
+.sec-title small{font-weight:400;font-size:12px;color:#a9a3b8}
 .carousel{
   display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:2px 2px 8px;
@@ -74,96 +78,157 @@ h1{
   display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px;
 }
 .card{
-  background:rgba(255,255,255,.85);border:1px solid var(--line);
+  background:rgba(255,255,255,.88);border:1px solid var(--line);
   border-radius:22px;padding:10px;text-align:center;
 }
 .card .ph{
   aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;
-  justify-content:center;font-size:34px;background:linear-gradient(135deg,#ffe8f2,#e8f1ff);
+  justify-content:center;font-size:34px;background:linear-gradient(135deg,#efe8ff,#e6f1ff);
 }
 .card p{font-size:13px;margin-top:8px}
 .music-item{
-  background:rgba(255,255,255,.86);border:1px solid var(--line);
+  background:rgba(255,255,255,.88);border:1px solid var(--line);
   border-radius:22px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;
 }
 .play{
   width:42px;height:42px;border-radius:50%;border:none;flex:0 0 42px;
-  background:#ffc2dc;color:#fff;font-size:17px;box-shadow:0 4px 10px rgba(255,158,196,.4);
+  background:#b9a8e0;color:#fff;font-size:17px;box-shadow:0 4px 10px rgba(150,130,200,.4);
 }
 .music-item .info{flex:1;min-width:0}
 .music-item .t{font-size:14px;font-weight:600}
-.music-item .s{font-size:12px;color:#a994b0;margin-top:3px}
+.music-item .s{font-size:12px;color:#a9a3b8;margin-top:3px}
 audio{width:100%;height:36px;margin-top:6px}
 
-/* 软乎乎可爱导航 */
+/* 超级可爱奶团子导航 */
 .tabbar{
-  position:fixed;left:16px;right:16px;bottom:16px;max-width:688px;margin:0 auto;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
-  border:2px solid #ffe1ee;border-radius:999px;
-  display:flex;padding:8px;
-  box-shadow:0 10px 28px rgba(255,170,205,.35), inset 0 2px 0 #fff;
+  position:fixed;left:14px;right:14px;bottom:18px;max-width:692px;margin:0 auto;
+  background:linear-gradient(180deg,#fff,#f8f5ff);
+  border:3px solid #e2d8f7;border-radius:999px;
+  display:flex;padding:7px 6px;
+  box-shadow:
+    0 14px 34px rgba(170,155,220,.4),
+    0 0 0 4px rgba(226,216,247,.35),
+    inset 0 2px 0 #fff;
   z-index:20;
 }
 .tab{
   flex:1;border:none;background:transparent;border-radius:999px;
-  padding:8px 4px 7px;font-size:12px;color:#b49ab8;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  transition:all .25s ease;
+  padding:9px 4px 8px;font-size:12px;color:#a99ebf;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  position:relative;overflow:visible;
+  transition:transform .2s ease, background .25s ease;
 }
-.tab-ico{font-size:20px;line-height:1;transition:transform .25s ease}
-.tab-txt{font-weight:600;letter-spacing:.5px}
+.tab::before{
+  content:"";position:absolute;inset:0;border-radius:999px;
+  background:radial-gradient(circle at 50% 0, rgba(255,255,255,.9), transparent 60%);
+  pointer-events:none;
+}
+.tab-ico{
+  font-size:22px;line-height:1;
+  filter:drop-shadow(0 2px 4px rgba(160,140,210,.45));
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.tab-txt{
+  font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(180deg,#7a7490,#a79eb8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .tab.on{
-  background:linear-gradient(180deg,#ffd9e9,#ffc2dc);
-  color:#9c5f7c;font-weight:800;
-  box-shadow:0 4px 10px rgba(255,158,196,.45);
+  background:
+    radial-gradient(circle at 50% -10%, #fff 0 10px, transparent 11px),
+    linear-gradient(180deg,#d8ccf5,#c3b3ec);
+  box-shadow:
+    0 6px 14px rgba(150,130,200,.5),
+    inset 0 2px 0 rgba(255,255,255,.8);
+  transform:translateY(-3px);
 }
-.tab.on .tab-ico{transform:translateY(-2px) scale(1.12) rotate(-6deg)}
-.tab:active .tab-ico{transform:scale(.9)}
+.tab.on .tab-ico{
+  transform:translateY(-4px) scale(1.25) rotate(-8deg);
+}
+.tab.on .tab-txt{
+  background:linear-gradient(180deg,#fff,#f3edff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tab.on::after{
+  content:"❄️";
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:13px;
+  animation:bounce .8s ease-in-out infinite alternate;
+}
+.tab:active{transform:scale(.94) translateY(1px)}
+@keyframes bounce{
+  from{transform:translateX(-50%) translateY(0)}
+  to{transform:translateX(-50%) translateY(-4px)}
+}
+.tabbar::before,
+.tabbar::after{
+  position:absolute;top:10px;font-size:13px;opacity:.8;
+  animation:floaty 5s ease-in-out infinite;
+}
+.tabbar::before{content:"🪻";left:14px}
+.tabbar::after{content:"🩵";right:14px;animation-delay:2s}
+
+/* 雪花、浅紫花、浅蓝花漂浮装饰 */
+.float-deco{
+  position:fixed;
+  pointer-events:none;
+  z-index:0;
+  opacity:.75;
+  font-size:17px;
+  animation:floaty 7s ease-in-out infinite;
+}
+.f1{top:10%;left:5%}
+.f2{top:18%;right:6%;animation-delay:1.1s}
+.f3{top:33%;left:3%;animation-delay:2s}
+.f4{top:45%;right:4%;animation-delay:.6s}
+.f5{top:58%;left:7%;animation-delay:1.7s}
+.f6{bottom:24%;right:8%;animation-delay:2.4s}
+.f7{bottom:14%;left:12%;animation-delay:.9s}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-12px) rotate(7deg)}
+}
 
 .mask{
-  position:fixed;inset:0;background:rgba(255,235,244,.96);z-index:99;
+  position:fixed;inset:0;background:rgba(245,242,255,.96);z-index:99;
   display:flex;align-items:center;justify-content:center;padding:24px;
 }
 .lock{
   width:100%;max-width:360px;background:#fff;border:1px solid var(--line);
   border-radius:28px;padding:28px 22px;text-align:center;
-  box-shadow:0 16px 40px rgba(233,178,205,.3);
+  box-shadow:0 16px 40px rgba(190,175,225,.3);
 }
-.lock h2{color:#ff9ec4;font-size:24px;margin-bottom:8px}
-.lock p{font-size:13px;color:#a08ba7;margin-bottom:18px}
+.lock h2{color:#a890d8;font-size:24px;margin-bottom:8px}
+.lock p{font-size:13px;color:#a09ab0;margin-bottom:18px}
 .lock input{
   width:100%;border:1px solid var(--line);border-radius:16px;padding:13px 14px;
-  font-size:16px;outline:none;text-align:center;background:#fffafc;
+  font-size:16px;outline:none;text-align:center;background:#fdfcff;
 }
 .lock button{
   width:100%;margin-top:14px;border:none;border-radius:16px;padding:13px;
-  background:#ffb9d4;color:#fff;font-size:16px;font-weight:700;
+  background:#b9a8e0;color:#fff;font-size:16px;font-weight:700;
 }
-.err{color:#e57399;font-size:12px;margin-top:10px;min-height:16px}
-.foot{text-align:center;font-size:12px;color:#b3a0ba;margin:22px 0 6px;line-height:1.8}
-.float-deco{position:fixed;pointer-events:none;z-index:0;opacity:.7;font-size:16px;animation:floaty 6s ease-in-out infinite}
-.f1{top:12%;left:6%}
-.f2{top:22%;right:7%;animation-delay:1.2s}
-.f3{top:48%;left:4%;animation-delay:2.1s}
-.f4{top:63%;right:5%;animation-delay:.7s}
-.f5{bottom:20%;left:10%;animation-delay:1.7s}
-@keyframes floaty{
-  0%,100%{transform:translateY(0) rotate(-6deg)}
-  50%{transform:translateY(-10px) rotate(6deg)}
-}
+.err{color:#997fc9;font-size:12px;margin-top:10px;min-height:16px}
+.foot{text-align:center;font-size:12px;color:#b0aabf;margin:22px 0 6px;line-height:1.8}
 </style>
 </head>
 <body>
 
-<span class="float-deco f1">ᡣ𐭩</span>
-<span class="float-deco f2">🌸</span>
-<span class="float-deco f3">🤍</span>
-<span class="float-deco f4">ᡣ𐭩</span>
-<span class="float-deco f5">🌷</span>
+<span class="float-deco f1">❄️</span>
+<span class="float-deco f2">🪻</span>
+<span class="float-deco f3">🩵</span>
+<span class="float-deco f4">❄️</span>
+<span class="float-deco f5">💠</span>
+<span class="float-deco f6">🪻</span>
+<span class="float-deco f7">❄️</span>
 
 <div class="mask" id="lockMask">
   <div class="lock">
-    <h2>渊理之外 ᡣ𐭩</h2>
+    <h2>渊理之外 ❄️</h2>
     <p>输入本次访问密码</p>
     <input id="pwd" type="password" placeholder="请输入密码" autocomplete="off">
     <button onclick="unlock()">进入小站</button>
@@ -175,7 +240,7 @@ audio{width:100%;height:36px;margin-top:6px}
   <div class="topbar">饲养准则2 · 渊理之外</div>
 
   <section class="page on" id="page-home">
-    <h1><span class="title-deco">ᡣ𐭩</span>饲养准则2<span class="title-deco">ᡣ𐭩</span></h1>
+    <h1><span class="title-deco">❄️</span>饲养准则2<span class="title-deco">🪻</span></h1>
     <div class="subtitle"><span>渊理之外 · 在花海与深渊之间</span></div>
 
     <div class="panel">
@@ -194,7 +259,7 @@ audio{width:100%;height:36px;margin-top:6px}
       </div>
     </div>
 
-    <div class="foot">花海慢慢开，我们慢慢玩 ᡣ𐭩<br>非官方二创小站 · 慢慢更新</div>
+    <div class="foot">雪花慢慢落，紫蓝小花轻轻开 ᡣ𐭩<br>非官方二创小站 · 慢慢更新</div>
   </section>
 
   <section class="page" id="page-gallery">
@@ -257,7 +322,7 @@ function unlock(){
     sessionStorage.setItem('yl_ok','1');
     document.getElementById('lockMask').style.display='none';
   }else{
-    document.getElementById('lockErr').textContent='密码不对，再试试 ᡣ𐭩';
+    document.getElementById('lockErr').textContent='密码不对，再试试 ❄️';
   }
 }
 document.getElementById('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
@@ -276,7 +341,7 @@ function go(name){
 const initial=(location.hash||'').replace('#','');
 go(['home','gallery','music'].includes(initial)?initial:'home');
 
-const emojis=['🌸','🐰','🐱','💜','☁️','✨','🌷','🤍'];
+const emojis=['❄️','🪻','🩵','💠','☁️','✨','🪻','❄️'];
 const grid=document.getElementById('galleryGrid');
 for(let i=0;i<8;i++){
   const d=document.createElement('div');
@@ -287,7 +352,9 @@ for(let i=0;i<8;i++){
 
 function playTrack(i){
   const audios=document.querySelectorAll('audio');
-  audios.forEach((a,j)=>{if(j===i){if(j===i){a.play();}else{a.pause();}}});
+  audios.forEach((a,j)=>{
+    if(j===i){a.play();}else{a.pause();}
+  });
 }
 </script>
 </body>
