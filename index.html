@@ -18,14 +18,16 @@ body{
     radial-gradient(circle at 12% 20%, #ffe9f2 0 40px, transparent 41px),
     linear-gradient(180deg,#fff3f8,#fdeef6 40%,#f6efff);
   min-height:100vh;padding-bottom:92px;
+  overflow-x:hidden;
 }
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 0}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 0;position:relative;z-index:1}
 .topbar{text-align:center;padding:10px 0 4px;font-size:15px;color:#8a7690}
 h1{
   text-align:center;font-size:clamp(34px,9vw,52px);
   color:#ff9ec4;letter-spacing:3px;margin:14px 0 10px;
   text-shadow:0 3px 0 #fff,0 5px 14px rgba(255,158,196,.35);
 }
+.title-deco{font-size:.55em;vertical-align:middle;color:#ffb9d4;letter-spacing:0}
 .subtitle{
   text-align:center;display:inline-block;width:100%;
   font-size:13px;color:#9a86a0;margin-bottom:16px;
@@ -35,9 +37,14 @@ h1{
   padding:7px 14px;border-radius:999px;display:inline-block;
 }
 .panel{
+  position:relative;
   background:rgba(255,255,255,.86);border:1px solid var(--line);
-  border-radius:22px;padding:18px 18px 14px;margin:14px 0;
+  border-radius:26px;padding:18px 18px 14px;margin:14px 0;
   box-shadow:0 10px 26px rgba(233,178,205,.18);
+}
+.panel::before{
+  content:"🎀";position:absolute;top:-10px;left:18px;font-size:16px;
+  background:#fff; padding:2px 6px;border-radius:999px;
 }
 .hd{text-align:center;font-weight:700;font-size:17px;margin-bottom:12px;color:#b07a96}
 .row{text-align:center;font-size:14px;line-height:2;margin:4px 0}
@@ -57,7 +64,7 @@ h1{
 }
 .carousel::-webkit-scrollbar{display:none}
 .carousel img{
-  width:82%;flex:0 0 82%;scroll-snap-align:center;border-radius:18px;
+  width:82%;flex:0 0 82%;scroll-snap-align:center;border-radius:20px;
   border:1px solid var(--line);background:#fff;display:block;
 }
 .page{display:none;animation:fade .25s ease}
@@ -68,16 +75,16 @@ h1{
 }
 .card{
   background:rgba(255,255,255,.85);border:1px solid var(--line);
-  border-radius:18px;padding:10px;text-align:center;
+  border-radius:22px;padding:10px;text-align:center;
 }
 .card .ph{
-  aspect-ratio:1/1;border-radius:14px;display:flex;align-items:center;
+  aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;
   justify-content:center;font-size:34px;background:linear-gradient(135deg,#ffe8f2,#e8f1ff);
 }
 .card p{font-size:13px;margin-top:8px}
 .music-item{
   background:rgba(255,255,255,.86);border:1px solid var(--line);
-  border-radius:18px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;
+  border-radius:22px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;
 }
 .play{
   width:42px;height:42px;border-radius:50%;border:none;flex:0 0 42px;
@@ -104,28 +111,44 @@ audio{width:100%;height:36px;margin-top:6px}
 }
 .lock{
   width:100%;max-width:360px;background:#fff;border:1px solid var(--line);
-  border-radius:24px;padding:28px 22px;text-align:center;
+  border-radius:28px;padding:28px 22px;text-align:center;
   box-shadow:0 16px 40px rgba(233,178,205,.3);
 }
 .lock h2{color:#ff9ec4;font-size:24px;margin-bottom:8px}
 .lock p{font-size:13px;color:#a08ba7;margin-bottom:18px}
 .lock input{
-  width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+  width:100%;border:1px solid var(--line);border-radius:16px;padding:13px 14px;
   font-size:16px;outline:none;text-align:center;background:#fffafc;
 }
 .lock button{
-  width:100%;margin-top:14px;border:none;border-radius:14px;padding:13px;
+  width:100%;margin-top:14px;border:none;border-radius:16px;padding:13px;
   background:#ffb9d4;color:#fff;font-size:16px;font-weight:700;
 }
 .err{color:#e57399;font-size:12px;margin-top:10px;min-height:16px}
 .foot{text-align:center;font-size:12px;color:#b3a0ba;margin:22px 0 6px;line-height:1.8}
+.float-deco{position:fixed;pointer-events:none;z-index:0;opacity:.7;font-size:16px;animation:floaty 6s ease-in-out infinite}
+.f1{top:12%;left:6%}
+.f2{top:22%;right:7%;animation-delay:1.2s}
+.f3{top:48%;left:4%;animation-delay:2.1s}
+.f4{top:63%;right:5%;animation-delay:.7s}
+.f5{bottom:18%;left:10%;animation-delay:1.7s}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-10px) rotate(6deg)}
+}
 </style>
 </head>
 <body>
 
+<span class="float-deco f1">ᡣ𐭩</span>
+<span class="float-deco f2">🌸</span>
+<span class="float-deco f3">🤍</span>
+<span class="float-deco f4">ᡣ𐭩</span>
+<span class="float-deco f5">🌷</span>
+
 <div class="mask" id="lockMask">
   <div class="lock">
-    <h2>渊理之外</h2>
+    <h2>渊理之外 ᡣ𐭩</h2>
     <p>输入本次访问密码</p>
     <input id="pwd" type="password" placeholder="请输入密码" autocomplete="off">
     <button onclick="unlock()">进入小站</button>
@@ -137,7 +160,7 @@ audio{width:100%;height:36px;margin-top:6px}
   <div class="topbar">饲养准则2 · 渊理之外</div>
 
   <section class="page on" id="page-home">
-    <h1>饲养准则2</h1>
+    <h1><span class="title-deco">ᡣ𐭩</span>饲养准则2<span class="title-deco">ᡣ𐭩</span></h1>
     <div class="subtitle"><span>渊理之外 · 在花海与深渊之间</span></div>
 
     <div class="panel">
@@ -156,7 +179,7 @@ audio{width:100%;height:36px;margin-top:6px}
       </div>
     </div>
 
-    <div class="foot">非官方二创小站 · 慢慢更新<br>花海和深渊都在这里</div>
+    <div class="foot">花海慢慢开，我们慢慢玩 ᡣ𐭩<br>非官方二创小站 · 慢慢更新</div>
   </section>
 
   <section class="page" id="page-gallery">
@@ -210,7 +233,7 @@ function unlock(){
     sessionStorage.setItem('yl_ok','1');
     document.getElementById('lockMask').style.display='none';
   }else{
-    document.getElementById('lockErr').textContent='密码不对，再试试';
+    document.getElementById('lockErr').textContent='密码不对，再试试 ᡣ𐭩';
   }
 }
 document.getElementById('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
